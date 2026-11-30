@@ -33,6 +33,7 @@ krew "support-bundle"
 mas "1Password for Safari", id: 0
 mas "Okta Extension App", id: 1439967473
 mas "Okta Verify", id: 490179405
+mas "Tailscale", id: 1475387142
 
 # rubocop:enable Style/FrozenStringLiteralComment
 # rubocop:enable Style/NumericLiterals
