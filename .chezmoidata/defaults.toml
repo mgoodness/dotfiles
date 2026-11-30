@@ -13,6 +13,11 @@
 # reported. Only worth it for a small, app-owned domain; macOS's own domains
 # hold far too many keys to enumerate, so they get the declared-only check.
 #
+# [defaultsMlb."<domain>"]: overrides for machines with `.mlb` set, merged
+# over [defaults] at apply time and by `up defaults`. Use it for a setting an
+# mlb machine declares differently; every other profile keeps the [defaults]
+# value.
+#
 # Dock layout (dockutil) and Touch ID for sudo stay in
 # run_onchange_after_20-macos.sh.tmpl: they aren't `defaults` values.
 
@@ -28,6 +33,7 @@ ignore = [
   "rex.server.tailnet-hostname",
   "rex.sync.*",
   "Workspace.lastFocusedSession",
+  "Workspace.launchKeyboardLayoutID",
   "Workspace.programActivitySeen",
 ]
 
@@ -118,13 +124,15 @@ ScheduleFrequency = 1
 "rex.server.block-plugin-reload-enabled" = false
 
 # Serve the API over an embedded Tailscale node (tsnet), so other devices
-# reach Rex without the Tailscale app installed anywhere. Only this switch
+# reach Rex without the Tailscale app on the serving machine. On for every
+# profile but mlb, which overrides it to false in [defaultsMlb] below: an mlb
+# machine dials the Mac mini (through the Tailscale app, installed from
+# Brewfile.mlb) and is never reached remotely. Only this switch
 # is declared: the node's own identity (machine key, hostname, ts.net
 # certificate) is runtime state under ~/Library/Application Support/rex/
 # tsnet, enrolled once by `rex server tailscale login`, and the tailnet's
-# ACLs live in Tailscale's admin console. This is per-machine in effect —
-# every Mac that applies these dotfiles runs Rex with its own tsnet node
-# and needs its own login.
+# ACLs live in Tailscale's admin console. A machine that serves needs its
+# own login.
 "rex.server.tailnet-enabled" = true
 
 # Copy selection to clipboard
@@ -193,3 +201,16 @@ ScheduleFrequency = 1
 
 # New-session swap prompt: leave pending (Rex's own default)
 "Shortcuts.newSessionSwapPrompt" = "pending"
+
+# Tab-move arrows prompt: leave pending (Rex's own default; undocumented, a
+# sibling of the swap prompt above)
+"Shortcuts.tabMoveArrowsPrompt" = "pending"
+
+# Sign the app's SSH connections through the 1Password agent
+"Workspace.sshAgentChoice" = "1password"
+
+# --- mlb overrides ---
+[defaultsMlb."com.superlogical.rex"]
+
+# An mlb machine is never reached remotely: don't run the tsnet node.
+"rex.server.tailnet-enabled" = false

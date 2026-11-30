@@ -16,7 +16,8 @@ function __up_defaults --description "Report macOS/app settings that drift from 
     set -l decl_domains
     set -l decl_keys
     set -l decl_vals
-    for line in (printf %s $data | jq -r '(.defaults // {}) | to_entries[] | .key as $d | .value | to_entries[] | [$d, .key, (.value | tostring)] | @tsv')
+    # [defaultsMlb] overrides [defaults] on an mlb machine, as in the apply script.
+    for line in (printf %s $data | jq -r '((.defaults // {}) * (if .mlb then (.defaultsMlb // {}) else {} end)) | to_entries[] | .key as $d | .value | to_entries[] | [$d, .key, (.value | tostring)] | @tsv')
         set -l f (string split \t -- $line)
         set -a decl_domains $f[1]
         set -a decl_keys $f[2]

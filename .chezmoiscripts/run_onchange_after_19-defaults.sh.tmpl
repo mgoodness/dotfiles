@@ -11,7 +11,11 @@ if [ -n "${CI:-}" ]; then
 fi
 
 echo "Updating defaults..."
-{{ range $domain, $settings := .defaults -}}
+{{ $defaults := deepCopy .defaults -}}
+{{ if .mlb -}}
+{{ $defaults = mustMergeOverwrite $defaults (deepCopy (.defaultsMlb | default dict)) -}}
+{{ end -}}
+{{ range $domain, $settings := $defaults -}}
 {{ range $key, $value := $settings -}}
 {{ $type := "int" -}}
 {{ if kindIs "bool" $value }}{{ $type = "bool" }}{{ else if kindIs "string" $value }}{{ $type = "string" }}{{ else if kindIs "float64" $value }}{{ $type = "float" }}{{ end -}}
