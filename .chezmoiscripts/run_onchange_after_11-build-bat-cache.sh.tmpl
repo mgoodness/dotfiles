@@ -7,6 +7,8 @@ if [ -n "${CI:-}" ]; then
 fi
 
 # bat config dir hash: {{ output "sh" "-c" "find ~/.config/bat -type f -exec sha256sum {} + 2>/dev/null | sort | sha256sum" }}
+# bat version: a new bat rejects the old cache format, so rebuild on upgrade
+{{ if lookPath "bat" }}# {{ output "bat" "--version" | trim }}{{ end }}
 
 if command -v bat &>/dev/null; then
     bat cache --build
