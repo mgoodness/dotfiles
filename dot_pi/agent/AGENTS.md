@@ -27,6 +27,10 @@ and scripts for tooling that runs unattended; macOS ships BSD `sed`, so write
 entry, and call `edit` in a later batch than the command that produces its file (checkout, pull,
 build).
 
+`edit` needs a unique match, so a batch of identical lines cannot be expressed this way: sixteen
+identical `entity_id:` values, a repeated `name:`. Script that substitution in one shot and show
+`git diff --stat` for review; the inline diff is what the rule protects, not the tool.
+
 ## Secrets
 
 - Find a field by listing keys (`jq 'keys'`); print a value only when you know it holds no secret.
