@@ -36,6 +36,12 @@ packages added with `pi install`.
   (`pi install`), since declaring a package here only makes pi load it if
   it's already fetched under `~/.pi/agent/npm/`.
 - Every other key (e.g. lastChangelogVersion) is preserved untouched.
+- `defaultTools` gets `+codemode` unioned in, so the `codemode` tool (scripts
+  that call pi's other tools and non-LLM models) is on in every session on
+  every profile. `+name` entries add to pi's default tools rather than
+  replacing them, and any other entries already in the list survive. Pi's
+  built-in `codemode` extension registers the tool inactive; this is what
+  activates it (docs/codemode.md in the pi package).
 */ -}}
 {{- $current := dict -}}
 {{- if trim .chezmoi.stdin -}}
@@ -59,4 +65,9 @@ packages added with `pi install`.
 {{-   end -}}
 {{- end -}}
 {{- $_ := set $current "packages" $packages -}}
+{{- $tools := index $current "defaultTools" | default list -}}
+{{- if not (has "+codemode" $tools) -}}
+{{-   $tools = append $tools "+codemode" -}}
+{{- end -}}
+{{- $_ := set $current "defaultTools" $tools -}}
 {{- toPrettyJson $current -}}
