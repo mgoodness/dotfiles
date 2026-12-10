@@ -15,11 +15,6 @@ repo = "https://github.com/frnmst/md-toc"
 rev = "9.1.0"
 
 [[repos]]
-hooks = [{ id = "codespell", args = ["--ignore-words-list=protols,flate"] }]
-repo = "https://github.com/codespell-project/codespell"
-rev = "v2.4.3"
-
-[[repos]]
 repo = "local"
 
 [[repos.hooks]]
