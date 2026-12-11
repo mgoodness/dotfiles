@@ -11,9 +11,9 @@ secrets through [fnox](https://fnox.jdx.dev/), and [Catppuccin](https://catppucc
   plugins, and custom functions/abbreviations (`up`, `gh`, `k8s-*`, chezmoi aliases).
 - **Secrets** — [fnox](https://fnox.jdx.dev/) resolves keys from 1Password on demand, loaded per-directory
   via `fnox activate fish`; a daemon caches resolved values in memory only. Scripts read through
-  fnox (`fnox get <NAME>`) rather than shelling out to `op read`, which asks 1Password to unlock in
-  every process; enabling 1Password's CLI app integration (Settings → Developer) also lets `op`
-  share the unlocked app, so a stray `op read` costs nothing.
+  fnox (`fnox get <NAME>`) rather than shelling out to `op read`: app-integration authorization is
+  scoped to a terminal session and revoked whenever 1Password locks, so a loop of script runs can
+  become a loop of authorization prompts, while the daemon hands the value back in milliseconds.
 - **Env & tools** — [mise](https://mise.jdx.dev/) scopes tools and environment variables by directory.
 - **Themes** — Catppuccin for bat, eza, ghostty, and Helix, fetched from upstream archives
   (`.chezmoiexternal.toml`, 168h refresh). Rex and Helix follow the system light/dark appearance.
