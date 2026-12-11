@@ -34,6 +34,10 @@ identical `entity_id:` values, a repeated `name:`. Script that substitution in o
 ## Secrets
 
 - Find a field by listing keys (`jq 'keys'`); print a value only when you know it holds no secret.
+- Read a secret with `fnox get <NAME>`, never with `op read`: every `op read` is a new process and
+  asks 1Password to unlock again, so a loop of script runs becomes a loop of prompts. fnox's daemon
+  holds the resolved value in memory instead. Where a script only knows how to shell out to `op`,
+  export the name it wants from fnox rather than calling `op` yourself.
 - Choose the `op` account per task and pass `--account`: `mlb.1password.com` for work, the personal
   account otherwise. A bare `op` reaches the personal account.
 - Hand a secret to a person as a one-time link for one recipient.

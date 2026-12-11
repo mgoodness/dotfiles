@@ -41,4 +41,9 @@ SOFTWAREUPDATE_PASSWORD = { provider = "onepass_personal", value = "op://Private
        user's token, since Home Assistant's own policy treats roles as no security
        boundary. */}}
 HASS_TOKEN = { provider = "onepass_personal", value = "op://Private/Home Assistant/credential" }
+# Same item as HASS_TOKEN, under the name the Home Assistant config repo's scripts
+# look for: `ha-lib.sh` honours a pre-exported HA_TOKEN and otherwise shells out to
+# `op read`, which re-prompts in every process. Declared separately so each tool
+# finds the name it expects; fnox's daemon caches each key for the same idle window.
+HA_TOKEN = { provider = "onepass_personal", value = "op://Private/Home Assistant/credential" }
 {{ end -}}
