@@ -27,7 +27,7 @@ Write the body to a Markdown file, then:
 KEY=$(jira issue create -t Task -s "<summary>" -a michael.goodness@mlb.com -T body.md --no-input --raw | jq -r .key)
 ```
 
-Then add it to the active sprint (Sprint). Done when `jira issue view "$KEY" --plain` shows the summary,
+Then add it to the active sprint (Sprint), or to the next sprint when the user asks for it. Done when `jira issue view "$KEY" --plain` shows the summary,
 assignee and sprint.
 
 ## Comment
@@ -55,6 +55,14 @@ Done when `view` shows the new state.
 SPRINT=$(jira sprint list --state active --plain --no-headers --columns id | head -1)
 jira sprint add "$SPRINT" OZZI-123
 jira sprint close "$SPRINT"
+```
+
+The next sprint is the earliest future sprint with a start date; the undated future entries ("Parking Lot",
+"Next Up") are backlog buckets:
+
+```sh
+NEXT=$(jira sprint list --state future --plain --no-headers --columns id,start | awk -F'\t' '$2!=""' | sort -t$'\t' -k2 | head -1 | cut -f1)
+jira sprint add "$NEXT" OZZI-123
 ```
 
 Done when `view` shows the sprint. Creating or starting a sprint goes through the Jira UI.
