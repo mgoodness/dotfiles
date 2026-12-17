@@ -123,6 +123,9 @@ ScheduleFrequency = 1
 # Don't reload block plugins when their source changes
 "rex.server.block-plugin-reload-enabled" = false
 
+# Hosted web client origin has been removed (migration flag)
+"rex.server.hosted-web-client-origin-removed" = true
+
 # Serve the API over an embedded Tailscale node (tsnet), so other devices
 # reach Rex without the Tailscale app on the serving machine. On for every
 # profile but mlb, which overrides it to false in [defaultsMlb] below: an mlb
