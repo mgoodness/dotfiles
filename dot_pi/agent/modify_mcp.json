@@ -1,10 +1,16 @@
 # chezmoi:modify-template
 {{- /*
-Merge the managed MCP server entry into Pi's existing ~/.pi/agent/mcp.json
+Merge the managed MCP server entries into Pi's existing ~/.pi/agent/mcp.json
 instead of replacing it, so servers added with `pi mcp add` survive
 `chezmoi apply`.
 
-- `mcpServers.home-assistant` is chezmoi-managed and always wins, the same way
+- `mcpServers.akuity` (`.mlb` machines only) is the Akuity Platform's hosted
+  MCP endpoint, US region, with browser OAuth (`pi mcp login akuity`; tokens
+  land in the unmanaged mcp-auth.json). It uses pi's default exposure, so its
+  large tool list is reached through codemode rather than declared to the
+  model.
+- `mcpServers.home-assistant` (`.personal` machines only) is chezmoi-managed
+  and always wins, the same way
   `theme` wins in settings.json. Runtime changes to *this* entry (exposure
   toggled from `/mcp`) are therefore reverted on the next apply; change the
   entry here instead. Other servers, and any top-level keys, are preserved
@@ -31,10 +37,17 @@ instead of replacing it, so servers added with `pi mcp add` survive
 {{-   $current = fromJson .chezmoi.stdin -}}
 {{- end -}}
 {{- $servers := index $current "mcpServers" | default dict -}}
-{{- $_ := set $servers "home-assistant" (dict
+{{- if .personal -}}
+{{-   $_ := set $servers "home-assistant" (dict
       "url" "https://nlnxn14gitl4kd5tloexvihlfzxnewdb.ui.nabu.casa/api/mcp"
       "description" "Home Assistant: query and control lights, switches, climate, scenes, media players and all other exposed entities."
       "exposure" "direct"
       "oauth" (dict "clientRegistration" "cimd")) -}}
+{{- end -}}
+{{- if .mlb -}}
+{{-   $_ := set $servers "akuity" (dict
+      "url" "https://akuity.cloud/mcp"
+      "description" "Akuity Platform: Argo CD and Kargo instances, applications, fleet insight and AI agents.") -}}
+{{- end -}}
 {{- $_ := set $current "mcpServers" $servers -}}
 {{- toPrettyJson $current -}}
