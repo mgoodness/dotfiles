@@ -18,6 +18,14 @@ fire reliably, and no linter catches any of them.
 
 Upstream it only when it is generally useful and you will maintain it.
 
+## Explicit-invocation skills
+
+Skills with `disable-model-invocation: true` are the user's to run and are absent from the skill
+list; `grep -l 'disable-model-invocation: true' ~/.agents/skills/*/SKILL.md` lists them (`handoff`,
+`retro`, `to-spec`, `implement` and others). When a request matches one, name the skill and ask the
+user to run it, then wait. Done when the reply names the skill and no hand-written substitute
+exists.
+
 ## Editing files
 
 Change existing files with the `edit` tool, one `edits[]` entry per site, repeated replacements
