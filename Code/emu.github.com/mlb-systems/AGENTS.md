@@ -42,6 +42,10 @@ When running `repo-hardening` over repos in the org carrying the `renovate` topi
   `cluster-services-config`: the org ruleset requires an approval and `CI`, and the App is not a
   bypass actor. Before setting a repo's `default-branch-protection` property, search its workflows
   for `pulls.merge` and `gh pr merge`; done when no match remains.
+- **Lint versions.** A tool run outside CI (`mise`, `prek`, a local install) matches the release
+  that `mlb-systems/shared-actions/lint-workflows/requirements.txt` pins for `actionlint`, `zizmor`
+  and `shellcheck`, so a local pass means a CI pass. Done when each tool's version command reports
+  the pinned release.
 - **Review layer.** A repo with the `core` catch-all in CODEOWNERS carries `code-owners`, so a `core`
   member reviews every merge. Non-core write access is the rare case, granted one of two ways: a
   CODEOWNERS path owned by that team (as `dnscontrol-conf` does for the TDC zones), or `standard` for
