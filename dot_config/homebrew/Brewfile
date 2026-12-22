@@ -4,7 +4,6 @@
 
 tap "beeftornado/rmtree", trusted: true
 tap "megamansec/tap", trusted: true
-tap "mgoodness/tap", "git@github.com:mgoodness/homebrew-tap.git", trusted: true
 tap "xykong/tap", trusted: true
 
 brew "actionlint"
