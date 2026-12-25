@@ -3,6 +3,7 @@
 # rubocop:disable Style/StringLiterals
 
 brew "homeassistant-cli"
+brew "tailscale"
 
 cask "discord"
 cask "rectangle"
