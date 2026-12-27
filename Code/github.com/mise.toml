@@ -1,2 +1,7 @@
 [env]
 CLOUDSDK_ACTIVE_CONFIG_NAME = "personal"
+# Read by dot_pi/agent/extensions/directory-default-model.ts, so pi starts on
+# DeepSeek here even where the machine's seeded default is Copilot (mlb).
+PI_DEFAULT_MODEL = "deepseek-flash"
+PI_DEFAULT_PROVIDER = "deepseek"
+PI_DEFAULT_THINKING = "high"

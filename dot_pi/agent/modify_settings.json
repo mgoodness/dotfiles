@@ -17,7 +17,8 @@ packages added with `pi install`.
   they only fill in when absent, so a Ctrl+S change is never reverted. The
   seed is profile-scoped — `.mlb` machines seed
   `github-copilot`/`claude-sonnet-5.5` (work billed to Copilot), everything
-  else seeds `deepseek`/`deepseek-flash`. It is per-machine, not per-repo, and
+  else seeds `deepseek`/`deepseek-flash`. It is per-machine (a directory tree can override it, see
+  `Code/github.com/mise.toml` and directory-default-model.ts), and
   because it only fills gaps an already-seeded machine keeps whatever model it
   last saved.
 - The mlb seed pins a concrete model id on purpose: the Copilot catalog has no
