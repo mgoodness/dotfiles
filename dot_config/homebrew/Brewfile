@@ -70,6 +70,7 @@ cask "font-fira-code-nerd-font"
 cask "font-fira-code"
 cask "gcloud-cli"
 cask "megamansec/tap/magic-switch", trusted: true
+cask "pi-roam"
 
 mas "Developer", id: 640199958
 mas "Keynote", id: 361285480
