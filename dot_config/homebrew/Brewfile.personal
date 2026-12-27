@@ -6,6 +6,7 @@ brew "homeassistant-cli"
 brew "tailscale"
 
 cask "discord"
+cask "pi-roam"
 cask "rectangle"
 
 mas "1Blocker", id: 1365531024
