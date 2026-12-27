@@ -5,3 +5,7 @@ CLOUDSDK_ACTIVE_CONFIG_NAME = "personal"
 PI_DEFAULT_MODEL = "deepseek-flash"
 PI_DEFAULT_PROVIDER = "deepseek"
 PI_DEFAULT_THINKING = "high"
+# Subagent children are `pi -p --model <agent pin>`, and an mlb agent pin is a
+# Copilot model that would bill to MLB. First match wins: Opus-pinned agents get
+# the pro model, everything else flash; each keeps its pinned thinking level.
+PI_MODEL_REMAP = "github-copilot/claude-opus*=deepseek/deepseek-v4-pro,github-copilot/*=deepseek/deepseek-flash"

@@ -14,6 +14,8 @@ Reference for editing anything under `dot_pi/`, `.chezmoidata/pi-packages.toml`,
 
 `dot_pi/agent/extensions/directory-default-model.ts` reads `PI_DEFAULT_PROVIDER`, `PI_DEFAULT_MODEL` and optionally `PI_DEFAULT_THINKING` (its header comment has the rules). mise supplies them per directory, so the extension needs no directory logic. `Code/github.com/mise.toml` sets `deepseek`/`deepseek-flash`/`high`: an mlb machine starts on DeepSeek in the personal tree while Copilot stays the default elsewhere.
 
+`PI_MODEL_REMAP` (`glob=provider/id,…`, first match wins) redirects a model that a non-interactive `-p` run asked for. The subagent extension starts every child as `pi -p --model <agent pin>`, and on mlb the pin is a Copilot model that beats the session's model, so without a remap subagents dispatched from the personal tree bill to MLB. `Code/github.com/mise.toml` maps Opus pins to `deepseek-v4-pro` and everything else to `deepseek-flash`. Children keep their pinned thinking level (pi clamps it to what the target supports: `deepseek-v4-pro` runs `high` or `max` only). Interactive runs are never remapped, and a child inherits its parent's env, so a worktree dispatched from a personal-tree session is covered whatever its path.
+
 The env route is the one that spans a whole tree. Pi reads project `.pi/settings.json` from the working directory only, never a parent, and a fish `pi` wrapper reaches only fish.
 
 ## Packages
