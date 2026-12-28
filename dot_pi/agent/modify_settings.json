@@ -17,7 +17,7 @@ packages added with `pi install`.
   they only fill in when absent, so a Ctrl+S change is never reverted. The
   seed is profile-scoped — `.mlb` machines seed
   `github-copilot`/`claude-sonnet-5.5` (work billed to Copilot), everything
-  else seeds `deepseek`/`deepseek-flash`. It is per-machine (a directory tree can override it, see
+  else seeds `radius`/`deepseek-v4.1-flash`. It is per-machine (a directory tree can override it, see
   `Code/github.com/mise.toml` and directory-default-model.ts), and
   because it only fills gaps an already-seeded machine keeps whatever model it
   last saved.
@@ -48,7 +48,7 @@ packages added with `pi install`.
 {{- if trim .chezmoi.stdin -}}
 {{-   $current = fromJson .chezmoi.stdin -}}
 {{- end -}}
-{{- $seeds := dict "defaultThinkingLevel" "high" "defaultProvider" "deepseek" "defaultModel" "deepseek-flash" -}}
+{{- $seeds := dict "defaultThinkingLevel" "high" "defaultProvider" "radius" "defaultModel" "deepseek-v4.1-flash" -}}
 {{- if .mlb -}}
 {{-   $seeds = dict "defaultThinkingLevel" "medium" "defaultProvider" "github-copilot" "defaultModel" "claude-sonnet-5.5" -}}
 {{- end -}}
