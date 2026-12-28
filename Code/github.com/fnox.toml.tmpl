@@ -3,8 +3,9 @@
 # Personal-billed providers stay scoped to this tree, so they are exported only
 # inside personal repos on an MLB box and never while working in an
 # emu.github.com or github.mlbam.net tree. OPENCODE_API_KEY and
-# OPENROUTER_API_KEY are manual-use only; DEEPSEEK_API_KEY is the
-# personal-profile pi default. EXA_API_KEY and CONTEXT7_API_KEY override the
+# OPENROUTER_API_KEY are manual-use only; DEEPSEEK_API_KEY is kept
+# for direct DeepSeek use. Radius, the personal-profile pi default, signs in with
+# `/login radius` and needs no key here. EXA_API_KEY and CONTEXT7_API_KEY override the
 # MLB-billed values of the global config so pi's web search and docs lookups
 # in personal repos are not billed to MLB.
 DEEPSEEK_API_KEY = { provider = "onepass_personal", value = "op://Mac mini/DeepSeek API Key/credential" }

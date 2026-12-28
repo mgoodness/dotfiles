@@ -1,11 +1,11 @@
 [env]
 CLOUDSDK_ACTIVE_CONFIG_NAME = "personal"
 # Read by dot_pi/agent/extensions/directory-default-model.ts, so pi starts on
-# DeepSeek here even where the machine's seeded default is Copilot (mlb).
-PI_DEFAULT_MODEL = "deepseek-flash"
-PI_DEFAULT_PROVIDER = "deepseek"
+# Radius here even where the machine's seeded default is Copilot (mlb).
+PI_DEFAULT_MODEL = "deepseek-v4.1-flash"
+PI_DEFAULT_PROVIDER = "radius"
 PI_DEFAULT_THINKING = "high"
 # Subagent children are `pi -p --model <agent pin>`, and an mlb agent pin is a
 # Copilot model that would bill to MLB. First match wins: Opus-pinned agents get
-# the pro model, everything else flash; each keeps its pinned thinking level.
-PI_MODEL_REMAP = "github-copilot/claude-opus*=deepseek/deepseek-v4-pro,github-copilot/*=deepseek/deepseek-flash"
+# kimi-k3.1-pro, everything else flash; each keeps its pinned thinking level.
+PI_MODEL_REMAP = "github-copilot/claude-opus*=radius/kimi-k3.1-pro,github-copilot/*=radius/deepseek-v4.1-flash"
