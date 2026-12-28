@@ -21,6 +21,14 @@ Run these over the same frontier, once the two collisions in step 1 are clear.
 4. **Edge justification.** For every blocking edge, name what the blocked ticket needs and
    cannot do itself. Conceptual affinity is not a dependency.
    _Symptom:_ "this should probably go first", with no artefact to name.
+5. **Registry call site** (does not gate the wave). An additive registry — a list or struct a
+   caller assembles once and callees register into — has one call site that wires every
+   registration in: the constructor or builder literal that hands the assembled value to its
+   caller. Two tickets each adding one field or line there conflict when the second merges,
+   purely from landing near the same lines (a formatter realigning the literal is enough).
+   This is a cheap `git rebase` for whichever PR lands second, not a design decision: note it
+   when you present the wave.
+   _Symptom:_ two tickets each add an entry to the same constructor or builder literal.
 
 ## Worked examples
 
