@@ -18,11 +18,12 @@
  * Interactive runs are never remapped, and the thinking level the run started
  * with (the pin's `:level` suffix) is kept.
  *
- * Applies once, on a fresh process start (`session_start` with
- * `reason: "startup"`): an explicit `--provider`/`--model` flag (or
- * `--thinking`, for the level) on the invocation always wins, and a resumed,
- * forked, or `/new` session keeps whatever it already recorded instead of
- * being reset every time `session_start` fires.
+ * Applies on a fresh process start and on `/new` (`session_start` with
+ * `reason: "startup"` or `"new"`; a `/new` session otherwise falls back to the
+ * machine's seeded default): an explicit `--provider`/`--model` flag (or
+ * `--thinking`, for the level) on the invocation always wins, and a resumed or
+ * forked session keeps whatever it already recorded instead of being reset
+ * every time `session_start` fires.
  */
 
 import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
@@ -57,7 +58,7 @@ export function remapTarget(current: string, rules: RemapRule[]): string | undef
 
 export default function (pi: ExtensionAPI) {
   pi.on("session_start", async (event, ctx) => {
-    if (event.reason !== "startup") return;
+    if (event.reason !== "startup" && event.reason !== "new") return;
 
     const provider = process.env.PI_DEFAULT_PROVIDER;
     const model = process.env.PI_DEFAULT_MODEL;
