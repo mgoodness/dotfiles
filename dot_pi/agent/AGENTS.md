@@ -64,6 +64,17 @@ The directory under `~/Code/<host>/<owner>/` selects the SSH key, git identity, 
   any directory.
 - `gh` on a personal machine: plain `gh` is `mgoodness`.
 
+- **SSH agent.** 1Password's agent holds the keys and `~/.ssh/config` points
+  `IdentityAgent` at it; `config.fish` pins `SSH_AUTH_SOCK` to the same socket,
+  above its login guard, because a Rex tab is interactive but not a login shell
+  and Rex exports a per-tab agent that holds no identities. So `ssh-add -l` in a
+  stale tab saying "no identities" means the tab predates that line, not that the
+  keys are gone.
+- **`agent refused operation` / `Load key … invalid format` / `Permission denied
+(publickey)`** means 1Password's agent is locked: ask the user to unlock it and
+  retry. The key files beside `~/.ssh` are public keys offered to the agent, so a
+  "key format" complaint is never a corrupt key.
+
 ## Waiting
 
 You act only on user messages and watcher events. When work waits on a person or a date, name the

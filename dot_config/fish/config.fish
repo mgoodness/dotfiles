@@ -1,3 +1,12 @@
+# SSH: 1Password's agent holds the keys; ssh honours IdentityAgent in ~/.ssh/config,
+# but Rex exports its own per-tab agent socket that holds none. Point the env var at
+# the real agent so `ssh-add -l` and anything reading SSH_AUTH_SOCK agree with ssh
+# instead of reporting "the agent has no identities".
+#
+# Above the login guard on purpose: a Rex tab is interactive but not a login shell,
+# so anything below the guard never runs there.
+set -gx SSH_AUTH_SOCK "$HOME/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock"
+
 status is-login || exit
 # Non-interactive logins (e.g. `rex run`) only need what conf.d sets up; skip
 # fnox (a 1Password round trip) and the rest of the interactive setup.
