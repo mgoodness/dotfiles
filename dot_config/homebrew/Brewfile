@@ -60,8 +60,6 @@ brew "zoxide"
 
 cask "1password-cli"
 cask "1password"
-cask "antigravity"
-cask "antigravity-cli"
 cask "betterdisplay"
 cask "caffeine"
 cask "xykong/tap/flux-markdown", trusted: true
