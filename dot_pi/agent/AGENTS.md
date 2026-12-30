@@ -63,7 +63,6 @@ The directory under `~/Code/<host>/<owner>/` selects the SSH key, git identity, 
   (account `mgoodness` on `github.mlbam.net`). Both wrappers take `gh`'s arguments and work from
   any directory.
 - `gh` on a personal machine: plain `gh` is `mgoodness`.
-
 - **SSH agent.** 1Password's agent holds the keys and `~/.ssh/config` points
   `IdentityAgent` at it; `config.fish` pins `SSH_AUTH_SOCK` to the same socket,
   above its login guard, because a Rex tab is interactive but not a login shell
@@ -79,6 +78,14 @@ The directory under `~/Code/<host>/<owner>/` selects the SSH key, git identity, 
 
 You act only on user messages and watcher events. When work waits on a person or a date, name the
 dependency and ask the user to ping you; commit to a check-in only where a watcher will fire it.
+
+CI is different: it finishes on its own, so wait for it with one call. A repo that ships a
+`scripts/watch-ci.sh` (good-dive does) blocks until the run completes and prints one line per job;
+where it does not, write the loop once per session rather than polling by hand each merge.
+
+## Skills that name tools this harness lacks
+
+Skills written for other harnesses tell you to "call the Skill tool with `tdd`" or "run `/setup-mattpocock-skills`". Here the skill body is a file: read `~/.agents/skills/<name>/SKILL.md` and follow it, and treat a `disable-model-invocation` skill as one only the user may start (name it and wait).
 
 ## Subagent dispatch
 
